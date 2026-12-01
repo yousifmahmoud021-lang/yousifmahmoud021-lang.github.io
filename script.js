@@ -225,3 +225,22 @@ if (navMenuBtn && navMenuLinks) {
         }
     });
 }
+
+
+// polish: reveal-on-scroll (design only)
+(function () {
+  try {
+    var targets = document.querySelectorAll('.card, .about-card, .certificate-card, .section-description, .museum-heading, .preview-heading');
+    if (!('IntersectionObserver' in window) || !targets.length) return;
+    targets.forEach(function (el, i) {
+      el.classList.add('reveal');
+      el.style.setProperty('--rd', ((i % 3) * 0.08) + 's');
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('reveal-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(function (el) { io.observe(el); });
+  } catch (e) {}
+})();
