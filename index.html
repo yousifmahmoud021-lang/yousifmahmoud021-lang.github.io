@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080812">
+  <title>Yousef Mahmoud Saad | Web Developer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <p class="museum-label">WEB DEVELOPER & DESIGNER</p>
+  <h1>Yousef Mahmoud Saad</h1>
+  <div class="gold-line"></div>
+  <h2>مبرمج ومطور ويب</h2>
+  <p class="hero-text">
+    أنا Yousef Mahmod Saad، مبرمج ومطور ويب، بعمل على تصميم وتطوير مواقع الويب وتقديم تصميمات عصرية تناسب احتياجات كل موقع.
+    <br><br>
+    الموقع ده معرض أعمالي، بعرض فيه مشاريعي وشهاداتي وإنجازاتي التقنية والمجالات الي اتعلمتها. لو محتاج موقع ويب لمشروعك، تقدر تتواصل معايا ونبدأ.
+  </p>
+  <a href="#services" class="main-btn"> خدماتي ↓</a>
+</header>
+
+<section class="section" id="services">
+  <div class="section-title"><span>01</span><h2>خدماتي</h2></div>
+  <p class="section-description">عندك عيادة أو صيدلية أو مطعم أو أي مشروع وعايز توصل لعملاء أكتر؟
+
+أنا ببرمج وبصمّم مواقع ويب تساعدك تعرض خدماتك ومنتجاتك بشكل احترافي، وتسهّل على الناس إنها تتواصل معاك، تطلب منتجاتك أو تحجز خدماتك أونلاين بكل سهولة، وتخلي مشروعك موجود على الإنترنت.</p>
+  <div class="about-card">
+    <div class="contact-icon">🌐</div>
+    <h3>برمجة وإنشاء مواقع الويب</h3>
+    <p>أقدم خدمات تصميم وتطوير مواقع ويب عصرية تناسب العيادات والصيدليات والمطاعم والشركات والمشروعات التجارية والمواقع الشخصية.</p>
+    <p>وبعملك موقع ويب يساعدك في مشروعك او شغلك وتتواصل مع الناس اكتر وينتشر شغلك اسرع .</p>
+    <a class="main-btn" href="#contact">اطلب موقعك الآن</a>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-title"><span>02</span><h2>أبرز مشاريعي البرمجية</h2></div>
+  <p class="section-description">
+    1. محرر أكواد : بيتيح للمستخدم كتابة الأكواد البرمجية وتجربتها مباشرةً،   . ويعد تطوير هذا النوع من الأدوات تحديًا برمجيًا يتطلب فهمًا جيدًا للغات البرمجة.
+
+    <br><br>
+    2. آلة حاسبة : 
+
+    <br><br>
+    3. موقع الويب ده  برضو من مشاريعي والموقع ده فكره او مثال علي الويب الي هصممهولك:
+
+    <br><br>
+    وتقدر من خلال محرر الأكواد التفاعلي استكشاف جزء من الأكواد المستخدمة في برمجة الآلة الحاسبة لتتعرف أكثر على عملي وطريقة برمجتي.
+  </p>
+
+  <div class="mini-projects">
+    <div class="project-picker">
+      <button class="project-tab active" data-project="calculator">الآلة الحاسبة</button>
+      <button class="project-tab" data-project="javascript">المحرر</button>
+    </div>
+
+    <div class="code-editor">
+      <div class="editor-top">
+        <span class="editor-dot"></span>
+        <span class="editor-dot"></span>
+        <span class="editor-dot"></span>
+        <span class="editor-filename" id="editorFilename">index.html</span>
+      </div>
+      <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="محرر الأكواد"></textarea>
+      <div class="editor-actions">
+        <button id="runProject" class="run-btn">▶ run </button>
+        <button id="resetProject" class="reset-btn">↺ استعادة الكود</button>
+      </div>
+    </div>
+
+    <div class="preview-container">
+      <div class="preview-heading">
+        <span>معاينة المشروع</span>
+        <span class="preview-live">LIVE PREVIEW</span>
+      </div>
+      <iframe id="projectPreview" title="معاينة المشروع البرمجي" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+    </div>
+    <p class="editor-note">اضغط « run» عشان الكود يشتغل .</p>
+  </div>
+
+  <!-- الأكواد الأصلية للمشاريع -->
+  <textarea id="source-counter" hidden>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;padding:30px 15px;background:#0b1020;color:white;font-family:Arial;text-align:center}.box{max-width:320px;margin:auto;padding:25px;border:1px solid #00bfff;border-radius:18px}h2{color:#00bfff}#count{font-size:55px;margin:20px}button{padding:12px;margin:4px;border:0;border-radius:9px;cursor:pointer}
+</style></head><body>
+<div class="box"><h2>عداد تفاعلي</h2><div id="count">0</div><button onclick="change(1)">زيادة +</button><button onclick="change(-1)">تقليل −</button><button onclick="resetCount()">إعادة</button></div>
+<script>
+function change(n){document.getElementById('count').textContent=Number(document.getElementById('count').textContent)+n}
+function resetCount(){document.getElementById('count').textContent=0}
+<\/script></body></html>
+  </textarea>
+
+  <textarea id="source-colors" hidden>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;padding:30px 15px;font-family:Arial;text-align:center;background:#101827;color:white;transition:background .3s}.box{max-width:320px;margin:auto;padding:30px 15px;border:1px solid #a855f7;border-radius:18px}h2{color:#c084fc}button{padding:13px;margin:6px;border:0;border-radius:10px;cursor:pointer}
+</style></head><body><div class="box"><h2>مغيّر الألوان</h2><p>اختار لون الخلفية</p>
+<button style="background:#00bfff" onclick="paint('#071d35')">أزرق</button>
+<button style="background:#a855f7;color:white" onclick="paint('#29133d')">بنفسجي</button>
+<button style="background:#10b981" onclick="paint('#10352c')">أخضر</button>
+<button onclick="paint('#101827')">إعادة اللون</button></div>
+<script>function paint(color){document.body.style.background=color}<\/script></body></html>
+  </textarea>
+
+  <textarea id="source-card" hidden>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;padding:30px 15px;background:#080812;color:white;font-family:Arial;text-align:center}.card{max-width:300px;margin:auto;padding:25px 15px;border:1px solid #00bfff;border-radius:20px;background:linear-gradient(145deg,#12152b,#19102b)}.avatar{width:75px;height:75px;margin:auto;border-radius:50%;display:grid;place-items:center;background:#182d4d;font-size:35px}h2{color:#60a5fa}p{line-height:1.8}
+</style></head><body><div class="card"><div class="avatar">💻</div><h2>Yousef Mahmoud Saad</h2><p>مطور ويب</p><p>أصمم صفحات ويب عصرية ومتجاوبة مع مختلف الأجهزة.</p></div></body></html>
+  </textarea>
+
+  <textarea id="source-calculator" hidden>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}body{margin:0;padding:20px;background:#101827;color:white;font-family:Arial;text-align:center}.calc{max-width:320px;margin:auto;padding:18px;border:1px solid #00bfff;border-radius:18px;background:#0b1020}h2{color:#00bfff}#display{width:100%;padding:15px;margin-bottom:12px;font-size:26px;text-align:left;direction:ltr;border-radius:8px;border:1px solid #444;background:#fff;color:#111}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}button{padding:15px 5px;border:0;border-radius:8px;font-size:18px;cursor:pointer;background:#222b43;color:white}.op{background:#6941c6}.equal{background:#008b9a}.clear{background:#b83248}
+</style></head><body><div class="calc"><h2>الآلة الحاسبة</h2><input id="display" value="0" readonly><div class="keys">
+<button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button class="op" onclick="add('/')">÷</button>
+<button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button class="op" onclick="add('*')">×</button>
+<button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button class="op" onclick="add('-')">−</button>
+<button onclick="add('0')">0</button><button onclick="add('.')">.</button><button class="equal" onclick="calculate()">=</button><button class="op" onclick="add('+')">+</button>
+<button class="clear" style="grid-column:span 4" onclick="clearDisplay()">مسح</button>
+</div></div><script>
+const display=document.getElementById('display');let fresh=false;
+function add(v){if(display.value==='خطأ'||fresh){display.value='';fresh=false}if(display.value==='0'&&!'+-*/.'.includes(v))display.value='';display.value+=v}
+function clearDisplay(){display.value='0';fresh=false}
+function calculate(){try{const exp=display.value;if(!/^[0-9+\-*/.() ]+$/.test(exp))throw Error();const result=Function('"use strict";return ('+exp+')')();if(!Number.isFinite(result))throw Error();display.value=String(result);fresh=true}catch(e){display.value='خطأ';fresh=true}}
+<\/script></body></html>
+  </textarea>
+
+  <textarea id="source-javascript" hidden>let name = "Yousef";
+let a = 10;
+let b = 20;
+
+console.log("Hello " + name);
+console.log("مجموع الرقمين =", a + b);
+console.log("أهلاً بك في محرر JavaScript!");</textarea>
+</section>
+
+<!-- المجالات التقنية الجديدة -->
+<section class="section" id="skills">
+  <div class="section-title"><span>03</span><h2>المجالات التقنية</h2></div>
+  <p class="section-description">
+    مجالات تعلمتها مع برمجة الويب عن طريق كورسات عالميه من شركات عالميه.
+  </p>
+  <div class="certificates-grid">
+    <article class="certificate-card"><div class="skill-icon"></div><h3>الذكاء الاصطناعي</h3><p>Artificial Intelligence · AI</p></article>
+    <article class="certificate-card"><div class="skill-icon"></div><h3>الأمن السيبراني</h3><p>Cybersecurity وحماية الأنظمة والبيانات.</p></article>
+    <article class="certificate-card"><div class="skill-icon"></div><h3>تحليل البيانات</h3><p>Data Analysis وتنظيم البيانات واستخراج المعلومات منها.</p></article>
+    <article class="certificate-card"><div class="skill-icon"></div><h3>تطوير الويب</h3><p>HTML وCSS وJavaScript لتصميم وتطوير مواقع الويب.</p></article>
+    <article class="certificate-card"><div class="skill-icon"></div><h3>الشبكات والبروتوكولات</h3><p>Networks & Protocols وفهم أساسيات اتصال الأنظمة.</p></article>
+    <article class="certificate-card"><div class="skill-icon"></div><h3>البرمجة</h3><p>Programming وتطبيق المفاهيم البرمجية في المشاريع.</p></article>
+  </div>
+</section>
+
+<!-- متحف الشهادات -->
+<section class="section" id="museum">
+  <div class="museum-heading">
+    <div class="museum-line"></div>
+    <p class="museum-label">CERTIFICATE MUSEUM</p>
+    <h2>شهاداتي الاحترافية</h2>
+    <p class="section-description">
+      شهادات وإنجازات تقنية من شركات وجامعات عالمية.
+    </p>
+  </div>
+
+  <h3 class="museum-subtitle">شهادات TOFAS الاحترافية</h3>
+  <p class="section-description">
+    ثلاث شهادات TOFAS احترافية معتمدة دوليًا، ناتجة عن اختبار دولي من جامعة هيروشيما اليابانية وشركة SPRIX العالمية، ومعتمدة من وزارة التربية والتعليم المصرية، في لغة البرمجة JavaScript.
+  </p>
+
+  <div class="certificates-grid tofas-grid">
+    <article class="certificate-card featured-certificate">
+      <img class="certificate-image" src="tofas1.jpg" alt="شهادة TOFAS الأولى" loading="lazy" onclick="openCertificate(this.src)">
+      <h3>TOFAS — الشهادة الأولى</h3>
+    </article>
+    <article class="certificate-card featured-certificate">
+      <img class="certificate-image" src="tofas2-1.jpg" alt="شهادة TOFAS الثانية" loading="lazy" onclick="openCertificate(this.src)">
+      <h3>TOFAS — الشهادة الثانية</h3>
+    </article>
+    <article class="certificate-card featured-certificate">
+      <img onclick="openCertificate(this.src)" class="certificate-image" src="tofas3-2.jpg" alt="شهادة TOFAS الثالثة" loading="lazy">
+      <h3>TOFAS — الشهادة الثالثة</h3>
+    </article>
+    <article class="certificate-card featured-certificate ga-certificate">
+      <img onclick="openCertificate(this.src)" class="certificate-image" src="ga1.jpg" alt="شهادة Google Analytics Certification" loading="lazy">
+      <h3>Google Analytics</h3>
+      <p class="certificate-count">شهادة معتمدة دوليًا من Google</p>
+    </article>
+  </div>
+
+  <h3 class="museum-subtitle">الشهادات من الشركات والمؤسسات</h3>
+  <div class="certificates-grid">
+    <article class="certificate-card">
+      <h3>Microsoft</h3><p class="certificate-count">6 شهادات معتمدة دوليًا من شركة Microsoft العالمية</p>
+      <div class="certificate-images">
+        <img src="ms1.jpg" alt="شهادة Microsoft - Get started with web development using Visual Studio Code" loading="lazy" onclick="openCertificate(this.src)">
+      </div>
+      <p>في الشبكات والبروتوكولات وكتابة الأكواد وإنشاء مواقع الويب.</p>
+    </article>
+    <article class="certificate-card">
+      <h3>HP</h3><p class="certificate-count">3 شهادات معتمدة دوليًا من شركة HP العالمية</p>
+      <div class="certificate-images">
+        <img onclick="openCertificate(this.src)" src="hp1.jpg" alt="شهادة HP - AI for Business Professionals" loading="lazy">
+      </div>
+      <p>في تحليل البيانات والأمن السيبراني والذكاء الاصطناعي.</p>
+    </article>
+    <article class="certificate-card">
+      <h3>Cisco</h3><p class="certificate-count">4 شهادات + 4 Badges معتمدة دوليًا من شركة Cisco العالمية</p>
+      <div class="certificate-images">
+        <img onclick="openCertificate(this.src)" src="cisco1.jpg" alt="شهادة Cisco - Python Essentials 1" loading="lazy">
+        <img onclick="openCertificate(this.src)" src="cisco2.jpg" alt="Cisco Statement of Achievement - Python Essentials 1" loading="lazy">
+      </div>
+      <p>في بايثون والأمن السيبراني وتحليل البيانات.</p>
+    </article>
+    <article class="certificate-card">
+      <h3>NVIDIA</h3><p class="certificate-count">3 شهادات معتمدة دوليًا من شركة NVIDIA العالمية</p>
+      <div class="certificate-images">
+        <img onclick="openCertificate(this.src)" src="nvidia1.jpg" alt="شهادة NVIDIA - NetQ Deployment and Installation" loading="lazy">
+      </div>
+      <p>في NetQ Deployment and Installation.</p>
+    </article>
+    <article class="certificate-card">
+      <h3>IBM</h3><p class="certificate-count">شهادة واحدة معتمدة دوليًا من شركة IBM العالمية</p>
+      <div class="certificate-images">
+        <img src="ibm1.jpg" alt="شهادة IBM SkillsBuild - AI Literacy" loading="lazy" onclick="openCertificate(this.src)">
+      </div>
+      <p>في دراسة أدوات الذكاء الاصطناعي (AI).</p>
+    </article>
+    <article class="certificate-card">
+      <h3>University of Helsinki</h3>
+      <p class="certificate-count">شهادة واحدة معتمدة من University of Helsinki</p>
+      <div class="certificate-images">
+        <img onclick="openCertificate(this.src)" src="helsinki1.jpg" alt="شهادة University of Helsinki - Elements of AI" loading="lazy">
+      </div>
+      <p>في الذكاء الاصطناعي (Elements of AI).</p>
+    </article>
+    <article class="certificate-card">
+      <h3>The Open University — UK</h3>
+      <p class="certificate-count">شهادة واحدة من The Open University (OpenLearn)</p>
+      <div class="certificate-images">
+        <img src="openu1.jpg" alt="شهادة The Open University - Data analysis: visualisations in Excel" loading="lazy" onclick="openCertificate(this.src)">
+      </div>
+      <p>في تحليل البيانات: المرئيات في Excel (Data analysis: visualisations in Excel).</p>
+    </article>
+    <article class="certificate-card">
+      <h3>Dubai Government</h3>
+      <p class="certificate-count">شهادة واحدة من حكومة دبي</p>
+      <div class="certificate-images">
+        <img onclick="openCertificate(this.src)" src="dubai1.jpg" alt="شهادة مليون خبير أوامر للذكاء الاصطناعي - دبي" loading="lazy">
+      </div>
+      <p>في هندسة الأوامر مع الذكاء الاصطناعي (مليون خبير أوامر).</p>
+    </article>
+    <article class="certificate-card">
+      <h3>SkillsUp x Google x Microsoft</h3><p class="certificate-count">3 شهادات معتمدة دوليًا</p>
+      <div class="certificate-images">
+        <img onclick="openCertificate(this.src)" src="skillup1.jpg" alt="شهادة SkillUP - Website UI/UX Designing using ChatGPT" loading="lazy">
+        <img onclick="openCertificate(this.src)" src="skillup2.jpg" alt="شهادة SkillUP بالتعاون مع Google Cloud - Innovating with Google Cloud AI" loading="lazy">
+        <img onclick="openCertificate(this.src)" src="skillup3.jpg" alt="شهادة SkillUP بالتعاون مع Microsoft - Introduction to MS Excel" loading="lazy">
+      </div>
+      <p>في Excel وCloud.</p>
+    </article>
+  </div>
+
+  <div class="certificate-summary">
+    <strong>32+ شهادة</strong>
+    <p>من جهات عالمية، من بينها Google وMicrosoft وHP وCisco وIBM وNVIDIA وTOFAS وSPRIX وUniversity of Helsinki وHiroshima University.</p>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="section-title"><span>05</span><h2>تواصل معي</h2></div>
+  <p class="section-description">عندك فكرة لموقع ويب؟ تواصل معي لمناقشة مشروعك وتحديد احتياجاتك.</p>
+  <div class="certificates-grid">
+    <div class="certificate-card">
+      <div class="contact-icon">💬</div><h3>واتساب</h3>
+      <p>للتواصل المباشر ومناقشة تفاصيل مشروعك.</p>
+      <a class="main-btn" href="https://wa.me/201156158545" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب</a>
+    </div>
+    <div class="certificate-card">
+      <div class="contact-icon">✉️</div><h3>البريد الإلكتروني</h3>
+      <p>للاستفسارات والتواصل بخصوص مشروعك.</p>
+      <a class="main-btn" href="mailto:youseffosajooy@gmail.com">راسلني عبر البريد</a>
+    </div>
+  </div>
+</section>
+
+<!-- عارض صور الشهادات -->
+<div id="imageViewer" class="image-viewer" onclick="closeCertificate()" aria-label="عرض الشهادة">
+  <button type="button" class="viewer-close" onclick="closeCertificate()" aria-label="إغلاق">×</button>
+  <img id="certificateImage" src="" alt="الشهادة المعروضة">
+</div>
+
+<footer>
+  <div class="footer-logo">Yousef | Web Developer</div>
+  <h2>Yousef Mahmoud Saad</h2>
+  <p>Web Developer & Designer</p>
+  <p class="copyright">© 2026 Yousef Mahmoud Saad</p>
+</footer>
+
+<!-- Floating Contact Button -->
+<div class="floating-contact" id="floatingContact">
+    <div class="contact-options" id="contactOptions">
+        <a href="https://wa.me/201156158545"
+           target="_blank" rel="noopener noreferrer"
+           class="contact-option whatsapp"
+           aria-label="WhatsApp">
+            <span>WA</span>
+        </a>
+
+        <a href="https://www.facebook.com/share/1MYgrTWP4S/"
+           target="_blank" rel="noopener noreferrer"
+           class="contact-option facebook"
+           aria-label="Facebook">
+            <span>f</span>
+        </a>
+
+        <a href="https://discord.gg/AS2HR7UZ"
+           target="_blank" rel="noopener noreferrer"
+           class="contact-option discord"
+           aria-label="Discord">
+            <span>DS</span>
+        </a>
+    </div>
+
+    <button class="floating-contact-btn"
+            id="floatingContactBtn"
+            type="button"
+            aria-label="إظهار وسائل التواصل"
+            aria-expanded="false"
+            aria-controls="contactOptions">
+        <span class="contact-btn-icon">+</span>
+    </button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
