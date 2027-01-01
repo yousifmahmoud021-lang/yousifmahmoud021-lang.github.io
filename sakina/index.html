@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09080D">
+<meta name="description" content="سكينة — رفيقك اليومي: مواقيت الصلاة، القرآن، الأذكار، التسبيح، وأسماء الله الحسنى.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="سكينة|yousef Mahmoud">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>سكينة|yousef Mahmoud</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><b>سكينة</b><span id="hijri">…</span></div>
+    <button class="iconbtn" id="open-settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6h.08A1.7 1.7 0 0 0 10 3.05V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.08a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></button>
+  </header>
+
+  <main>
+    <!-- ===== home ===== -->
+    <section class="screen on" id="screen-home">
+      <div class="hero">
+        <p class="verse" id="hero-verse"></p>
+        <span class="ref" id="hero-ref"></span>
+      </div>
+
+      <button class="salawat" id="salawat" type="button" aria-label="صلّي على النبي">
+        <span class="sl-t">صلّي على النبي <span class="hw">🤍</span></span>
+      </button>
+
+      <div class="next" id="nextprayer"></div>
+      <div class="plist" id="plist"><div class="empty">جارٍ تحميل المواقيت…</div></div>
+
+
+
+
+
+
+      <div class="tiles">
+        <button class="tile" data-goto="quran">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 18.5z"/></svg></span><b>القرآن</b>
+        </button>
+        <button class="tile" data-goto="adhkar">
+          <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.6"/><circle cx="18" cy="7" r="1.6"/><circle cx="20.5" cy="13" r="1.6"/><circle cx="17" cy="18.5" r="1.6"/><circle cx="10.5" cy="20" r="1.6"/><circle cx="5" cy="16.5" r="1.6"/><circle cx="4" cy="10" r="1.6"/></svg></span><b>الأذكار</b>
+        </button>
+        <button class="tile" data-goto="tasbih">
+          <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="2.6"/></svg></span><b>التسبيح</b>
+        </button>
+        <button class="tile" data-goto="names">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.1 5.2 5.6.4-4.3 3.6 1.4 5.4L12 14.9l-4.8 2.9 1.4-5.4L4.3 8.8l5.6-.4z"/></svg></span><b>أسماء الله الحسنى</b>
+        </button>
+      </div>
+      <button class="tile" data-goto="dua" style="width:100%;margin-top:12px;text-align:right">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M8.5 21c-2 0-3-1.4-3-3.2 0-1.6.7-2.6 1.6-4.1.8-1.3 1-2.3 1-3.6V6.4A2.4 2.4 0 0 1 10.5 4c1.3 0 2.2.9 2.2 2.4v4.4"/><path d="M12.7 10.8V5.6A2.3 2.3 0 0 1 15 3.3c1.3 0 2.2 1 2.2 2.5v6.5c0 2.2-.4 3.5-1.5 5.1-1.1 1.7-2.4 3.6-4.6 3.6"/></svg></span><b>أدعية</b><span>من القرآن وحصن المسلم</span>
+      </button>
+      <div class="closing">
+        <div class="duas">
+          <p>اللهم ارحم شهداء حادث الوراق (الدائري)</p>
+          <p>وارحم موتانا وموتي المسلمين</p>
+          <p>اللهم انصر اخواننا في فلسطين وارحم موتاهم</p>
+        </div>
+        <div class="sign">
+          <span class="rule"></span>
+          <span class="k">صُنع، بفضل الله</span>
+          <a class="who" href="https://yousifmahmoud021-lang.github.io/" target="_blank" rel="noopener">
+            <b>يوسف محمود سعد</b>
+            <img class="sig" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAABFCAYAAACoqx9jAAAFkElEQVR42u2dvW7bShCFT4I8B22oUBlAT+CfSp3cpcx15dJImcIIBBcqhZSunJTpIuAWqmK5Ssn2QoUg60luoR1gNF5SXHIpk+I5gGHSsGzB/HTm7OxQfvffv59BUbH1nn8CimBRBIsiWBRFsCiC1QZNAPwFMCQKBCuWhgC+ABgAOCMKBCuG+gB+q/NnokCwYujenM+JAsGqqhsAI3U+IwYEy+ovgF+Bj7k053fEIL4+tHxFN3AfIdlKu9UVgGXk7NYDcALg1B1rJQDGXSi9bQbr3H1OAx7zUx2nFS+wQHTmnktRwK8JVrNzklzIohf0l/neMmMdQwdSzzgfAEzV8RrAizo/AfDdHa9YCpurS+M8+5zlvmQJ7LvPPQVUokBaA3gq8LP6XWttNB0suSBL87VEnS/2OMxvA+HngiBcq3ILAD8APJbMZPeRyi/BigTVTweOXFBxn4EpO1mPD4GqD+DChe5zBe2zK19lQ/5QueWYq8LmqKc+vhXMVDcq0+hMtczJTRLApxFXbn33nAHgFh1qxDYZrCWAjXu1JzlAvXhK2BfP910oUCVQX5pSV6RMhjruANsm7AM6pKY71qM63qhspSFbKefJczTrYKmD6Qlxe1kWqhTAJ3RMTQdr7ikf9qJdqKBdpEzWCZQFfNZFqNrabtAw2F5WqsI+HHBS+v7UCJNoosrwFMBXdFRtBGtonEmOZ9ju+2lwvh7wOekyfIWOT0y0cRP6LKO83dXsRllZauLaGlL6PoJjOK10rJ4HqvEbQKVbGpLburDy6+dEk9aCZacTinbSYwP1j1o8tGVawU5e+F6kosQTNbJ063tBtQ0sO/l5SKhusO17SU/t9o0dSu9jWliSglCUUYpt6wfYtnqe2u5YE+NWHw8Eld433CB+I7WMy4wCQVio8zV2m8pWqyKl7hgylu5bHRKqoQNKHGqK8pvQoS4ke5Y99fv1FMdMQbD2uMbyrS/ahxZCldb8h7P7jNOaHEoPCuq8kzhnXGHbe3tBtU1wgrXnAos2NTvUSIXSmA1VOz0x8OSWlXPF1oHUFrB0B9vqMbJrXKhVHiKFct/su70z6Ic7fjkGkJoOlm/a0wbReUSgdB+qrEP5IEo8zjpVwZkz7weU3haR0mDHZcYRfoeevarS2LTtB19ZW6P+/UmClXOBdCmauXIn81ID9YqfVwBK56cZyjU29c0UiSltR5GNjgUsHdCn2B0DHpqLF5qtpER9M9CGTDnIz1ip4A0cZlKCYFUsewKVnUQ4M4F6WcJVRsZR5oHPUfpYCwc9YWowWPrOGXEp3wU/V1A8FHAWu7pDYIaSnwG1WhOXZIlriWNd5biHbKEIIHcB2UmHZ1+5sjvzdjXX6cDddrDmAe2GrBIoK7KRgmmhlvPWYYZ4ffMElBs9o/7tGoLVkNw1c5DYu5HP8XoUOctlpLzptkCeo1GR9K7m/0whToGcnKMv/shc+FOTuTR04jSiE3V8mvG7qt58SjXAsaRc/SnoUil2Z32kbCUeh4JzqRMPfMDuvFBWeaRaCFZfgSEX1WpiXCjv3WM0cNqVfNsnG+VmfAvIIwNLVmoyN7TE7qyRbyskS3r2CHjd9QZXc90Bq2cgu1ZlDQgbmZXH6BWgaMHc1B2w9A0Ptr8UCpX9/pQwdResngemMkDZchi6JUMdGVhzbDvrKwfZtScTFRH7TQTLC5cE9VWgY4W8BSPVMbCAbY8qZPU3ZYuAYO0L77qTvq/cjRnECdY+3RQASrITwzjBKuRS93uACp3epDoMVtaAHWEiWFFdii0CqhJYvsnNQ7y3AXXEYNk3HGMQpyqB5ZvwJFBUabCyyh6bmVQpsORuGbk/jys8KgpY+t913BIoKhZY+i4LAkVFA4swUaX1nn8CimBRBIsiWBQVXf8DiLiaHG0i+ToAAAAASUVORK5CYII=" alt="توقيع يوسف محمود سعد" width="150" height="69" decoding="async">
+            <small>yousifmahmoud021-lang.github.io</small>
+          </a>
+          <div class="acts">
+            <button class="share" id="share-app-home" type="button"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8l7.2-4.2M8.4 13.2l7.2 4.2"/></svg><span>شارك التطبيق</span></button>
+            <button class="share install" id="install-btn" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M8 11.5l4 4 4-4"/><path d="M5 19.5h14"/></svg><span>ثبّت التطبيق</span></button>
+          </div>
+          <p class="ios-hint" id="ios-hint" hidden>من زر المشاركة ← إضافة إلى الشاشة الرئيسية</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== quran ===== -->
+    <section class="screen" id="screen-quran">
+      <div class="sect" style="margin-top:12px"><h2>القرآن الكريم</h2><small>١١٤ سورة</small></div>
+      <button class="card" id="continue-card" style="display:none;width:100%;text-align:right;border-color:var(--line)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="ic" style="width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(216,180,95,.12)"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 18.5z"/></svg></span>
+          <div style="flex:1;min-width:0">
+            <b id="continue-name" style="font-family:'Reem Kufi',serif;font-size:15px;font-weight:400;color:var(--gold2);display:block"></b>
+            <span id="continue-sub" style="font-size:11.5px;color:var(--dim)"></span>
+          </div>
+          </div>
+      </button>
+      <div class="qstatus" id="q-status" style="display:none"></div>
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="qsearch" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off"></div>
+      <div class="qfind" id="qfind">
+        <div class="qf-head"><b>بحث بالصفحة والآية</b><span>خانة أو أكتر</span></div>
+        <div class="qf-row">
+          <input id="qf-surah" class="qf-in" type="text" placeholder="السورة" autocomplete="off" enterkeyhint="search">
+          <input id="qf-page" class="qf-in" type="text" inputmode="numeric" placeholder="الصفحة" autocomplete="off" enterkeyhint="search">
+          <input id="qf-ayah" class="qf-in" type="text" inputmode="numeric" placeholder="الآية" autocomplete="off" enterkeyhint="search">
+        </div>
+        <div class="qf-sug" id="qf-sug" hidden></div>
+        <button class="qf-go" id="qf-go" type="button">اذهب للصفحة</button>
+        <div class="qf-res" id="qf-res"></div>
+      </div>
+      <div class="slist" id="slist"></div>
+      <button class="dlcard" id="dl-card" type="button">
+        <span class="dl-ic"><svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg></span>
+        <span class="dl-txt"><b id="dl-title">تنزيل المصحف كله على الجهاز</b><span id="dl-sub">٦٠٤ صفحة — للقراءة بدون نت</span></span>
+      </button>
+      <div class="dlprog" id="dl-prog" hidden><div class="dlbar"><i id="dl-fill"></i></div></div>
+      <p class="srcnote">صفحات مصحف المدينة (٦٠٤ صفحة، ١٥ سطرًا) — الرسم العثماني كما ورد، بدون أي تعديل.</p>
+    </section>
+
+    <!-- ===== adhkar ===== -->
+    <section class="screen" id="screen-adhkar">
+      <div class="sect" style="margin-top:12px"><h2>الأذكار</h2><small>اضغط الذكر لعدّه</small></div>
+      <div class="segs" id="adh-segs">
+        <button class="seg on" data-cat="morning">الصباح</button>
+        <button class="seg" data-cat="evening">المساء</button>
+        <button class="seg" data-cat="afterPrayer">بعد الصلاة</button>
+        <button class="seg" data-cat="sleep">النوم</button>
+        <button class="seg" data-cat="waking">الاستيقاظ</button>
+        <button class="seg" data-cat="dua">أدعية</button>
+      </div>
+      <div id="adh-body"></div>
+    </section>
+
+    <!-- ===== tasbih ===== -->
+    <section class="screen" id="screen-tasbih">
+      <div class="tasbih-wrap">
+        <div class="dhikr-name" id="dhikr-name">سبحان الله</div>
+        <div class="dhikr-sub">اضغط الدائرة للتسبيح</div>
+        <div class="dial" id="tb-dial">
+          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8a6a25"/>
+                <stop offset="45%" stop-color="#d8b45f"/>
+                <stop offset="100%" stop-color="#f2ddab"/>
+              </linearGradient>
+            </defs>
+            <circle class="track" cx="100" cy="100" r="92"></circle>
+            <circle class="prog" id="tb-prog" cx="100" cy="100" r="92"></circle>
+          </svg>
+          <div class="inner">
+            <div style="text-align:center">
+              <div class="cnt" id="tb-count">٠</div>
+              <div class="of" id="tb-of">من ٣٣</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chiprow" id="tb-targets" style="justify-content:center">
+          <button class="chip on" data-t="33">٣٣</button>
+          <button class="chip" data-t="99">٩٩</button>
+          <button class="chip" data-t="100">١٠٠</button>
+          <button class="chip" data-t="0">بلا حد</button>
+        </div>
+
+        <div class="tstat">
+          <div><b id="tb-rounds">٠</b><span>جولات مكتملة</span></div>
+          <div><b id="tb-total">٠</b><span>إجمالي التسبيح</span></div>
+        </div>
+
+        <div class="chiprow" id="tb-phrases" style="justify-content:center;margin-top:24px"></div>
+        <div class="tasbih-tools"><button class="btn ghost" id="tb-reset">تصفير العدّ</button></div>
+      </div>
+    </section>
+
+    <!-- ===== names ===== -->
+    <section class="screen" id="screen-names">
+      <div class="sect" style="margin-top:12px"><h2>أسماء الله الحسنى</h2></div>
+      <div class="names" id="names"></div>
+    </section>
+  </main>
+
+  <nav class="nav">
+    <button class="on" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 20.5V11.4a8 8 0 0 1 16 0v9.1"/><path d="M9.4 20.5v-4.3a2.6 2.6 0 0 1 5.2 0v4.3"/></svg><span>الصلاة</span></button>
+    <button data-tab="quran"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 18.5z"/></svg><span>القرآن</span></button>
+    <button data-tab="adhkar"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.6"/><circle cx="18" cy="7" r="1.6"/><circle cx="20.5" cy="13" r="1.6"/><circle cx="17" cy="18.5" r="1.6"/><circle cx="10.5" cy="20" r="1.6"/><circle cx="5" cy="16.5" r="1.6"/><circle cx="4" cy="10" r="1.6"/></svg><span>الأذكار</span></button>
+    <button data-tab="tasbih"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="2.6"/></svg><span>التسبيح</span></button>
+    <button data-tab="names"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.1 5.2 5.6.4-4.3 3.6 1.4 5.4L12 14.9l-4.8 2.9 1.4-5.4L4.3 8.8l5.6-.4z"/></svg><span>أسماء الله<br>الحسنى</span></button>
+  </nav>
+</div>
+
+<!-- ===== mushaf reader ===== -->
+<div class="reader" id="reader">
+  <div class="rbar">
+    <button class="iconbtn" id="r-back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="ttl"><b id="r-title"></b><span id="r-sub"></span></div>
+  </div>
+  <div class="rbody" id="r-body">
+    <div class="mpage" id="mpage">
+      <div class="mbody" id="mbody"></div>
+    </div>
+  </div>
+  <div class="mfoot">
+    <button class="mbtn" id="m-next" type="button" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span class="mnum" id="m-num"></span>
+    <button class="mbtn" id="m-prev" type="button" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+<!-- ===== settings sheet ===== -->
+<div class="sheet-bg" id="sheet-bg"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <h3>المدينة — <span id="city-name" style="color:var(--gold2)"></span></h3>
+  <div class="chiprow" id="cities">
+    <button class="chip on" data-city="shubra">شبرا الخيمة</button><button class="chip" data-city="cairo">القاهرة</button><button class="chip" data-city="giza">الجيزة</button><button class="chip" data-city="alex">الإسكندرية</button><button class="chip" data-city="tanta">طنطا</button><button class="chip" data-city="mansoura">المنصورة</button><button class="chip" data-city="asyut">أسيوط</button><button class="chip" data-city="aswan">أسوان</button><button class="chip" data-city="portsaid">بورسعيد</button><button class="chip" data-city="makkah">مكة المكرمة</button><button class="chip" data-city="madinah">المدينة المنورة</button>
+  </div>
+
+  <h3>التنبيهات</h3>
+  <div class="opt"><span>تنبيه وقت الصلاة</span><button class="sw" id="notif-toggle" aria-label="تفعيل التنبيه"><i></i></button></div>
+  <div class="opt"><span>حالة الإشعارات</span><span class="val" id="notif-state">—</span></div>
+  <div class="opt"><span>اهتزاز عند اللمس</span><button class="sw" id="haptics-toggle" aria-label="تفعيل الاهتزاز"><i></i></button></div>
+
+  <h3>تكبير صفحة المصحف</h3>
+  <div class="opt"><span>التكبير <b id="qzoom-val" style="color:var(--gold2);font-weight:400">١٠٠٪</b></span>
+    <span style="display:flex;gap:8px"><button class="chip" id="qsize-minus">−</button><button class="chip" id="qsize-plus">+</button></span>
+  </div>
+
+  <h3>المصادر</h3>
+  <div style="font-size:12.5px;line-height:2;color:var(--muted)">
+    نص القرآن الكريم: <a href="https://api.alquran.cloud" target="_blank" rel="noopener">api.alquran.cloud</a> (الرسم العثماني)<br>
+    صور صفحات المصحف: مصحف المدينة (٦٠٤ صفحة، ١٥ سطرًا) — <a href="https://quran.islam-db.com" target="_blank" rel="noopener">quran.islam-db.com</a><br>
+    الأذكار والأدعية: حصن المسلم — سعيد بن علي بن وهف القحطاني، عبر <a href="https://www.hisnmuslim.com" target="_blank" rel="noopener">hisnmuslim.com</a><br>
+    مواقيت الصلاة: تُحسب داخل جهازك حسابيًا (زوايا الهيئة المصرية العامة للمساحة: الفجر ١٩٫٥° والعشاء ١٧٫٥°) — دون أي اتصال
+  </div>
+  <div class="note" style="margin-top:16px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>الأذكار والعدّاد محفوظين على جهازك فقط، والأذكار تُصفّر مع يوم جديد. كل النصوص منقولة كما هي من مصادرها.</span></div>
+  <div style="text-align:center;margin-top:18px"><button class="btn ghost" id="close-sheet">تم</button></div>
+  <div class="sign">
+    <span class="rule"></span>
+    <span class="k">صُنْع</span>
+    <a class="who" href="https://yousifmahmoud021-lang.github.io/" target="_blank" rel="noopener">
+      <b>يوسف محمود سعد</b>
+      <img class="sig" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAABFCAYAAACoqx9jAAAFkElEQVR42u2dvW7bShCFT4I8B22oUBlAT+CfSp3cpcx15dJImcIIBBcqhZSunJTpIuAWqmK5Ssn2QoUg60luoR1gNF5SXHIpk+I5gGHSsGzB/HTm7OxQfvffv59BUbH1nn8CimBRBIsiWBRFsCiC1QZNAPwFMCQKBCuWhgC+ABgAOCMKBCuG+gB+q/NnokCwYujenM+JAsGqqhsAI3U+IwYEy+ovgF+Bj7k053fEIL4+tHxFN3AfIdlKu9UVgGXk7NYDcALg1B1rJQDGXSi9bQbr3H1OAx7zUx2nFS+wQHTmnktRwK8JVrNzklzIohf0l/neMmMdQwdSzzgfAEzV8RrAizo/AfDdHa9YCpurS+M8+5zlvmQJ7LvPPQVUokBaA3gq8LP6XWttNB0suSBL87VEnS/2OMxvA+HngiBcq3ILAD8APJbMZPeRyi/BigTVTweOXFBxn4EpO1mPD4GqD+DChe5zBe2zK19lQ/5QueWYq8LmqKc+vhXMVDcq0+hMtczJTRLApxFXbn33nAHgFh1qxDYZrCWAjXu1JzlAvXhK2BfP910oUCVQX5pSV6RMhjruANsm7AM6pKY71qM63qhspSFbKefJczTrYKmD6Qlxe1kWqhTAJ3RMTQdr7ikf9qJdqKBdpEzWCZQFfNZFqNrabtAw2F5WqsI+HHBS+v7UCJNoosrwFMBXdFRtBGtonEmOZ9ju+2lwvh7wOekyfIWOT0y0cRP6LKO83dXsRllZauLaGlL6PoJjOK10rJ4HqvEbQKVbGpLburDy6+dEk9aCZacTinbSYwP1j1o8tGVawU5e+F6kosQTNbJ063tBtQ0sO/l5SKhusO17SU/t9o0dSu9jWliSglCUUYpt6wfYtnqe2u5YE+NWHw8Eld433CB+I7WMy4wCQVio8zV2m8pWqyKl7hgylu5bHRKqoQNKHGqK8pvQoS4ke5Y99fv1FMdMQbD2uMbyrS/ahxZCldb8h7P7jNOaHEoPCuq8kzhnXGHbe3tBtU1wgrXnAos2NTvUSIXSmA1VOz0x8OSWlXPF1oHUFrB0B9vqMbJrXKhVHiKFct/su70z6Ic7fjkGkJoOlm/a0wbReUSgdB+qrEP5IEo8zjpVwZkz7weU3haR0mDHZcYRfoeevarS2LTtB19ZW6P+/UmClXOBdCmauXIn81ID9YqfVwBK56cZyjU29c0UiSltR5GNjgUsHdCn2B0DHpqLF5qtpER9M9CGTDnIz1ip4A0cZlKCYFUsewKVnUQ4M4F6WcJVRsZR5oHPUfpYCwc9YWowWPrOGXEp3wU/V1A8FHAWu7pDYIaSnwG1WhOXZIlriWNd5biHbKEIIHcB2UmHZ1+5sjvzdjXX6cDddrDmAe2GrBIoK7KRgmmhlvPWYYZ4ffMElBs9o/7tGoLVkNw1c5DYu5HP8XoUOctlpLzptkCeo1GR9K7m/0whToGcnKMv/shc+FOTuTR04jSiE3V8mvG7qt58SjXAsaRc/SnoUil2Z32kbCUeh4JzqRMPfMDuvFBWeaRaCFZfgSEX1WpiXCjv3WM0cNqVfNsnG+VmfAvIIwNLVmoyN7TE7qyRbyskS3r2CHjd9QZXc90Bq2cgu1ZlDQgbmZXH6BWgaMHc1B2w9A0Ptr8UCpX9/pQwdResngemMkDZchi6JUMdGVhzbDvrKwfZtScTFRH7TQTLC5cE9VWgY4W8BSPVMbCAbY8qZPU3ZYuAYO0L77qTvq/cjRnECdY+3RQASrITwzjBKuRS93uACp3epDoMVtaAHWEiWFFdii0CqhJYvsnNQ7y3AXXEYNk3HGMQpyqB5ZvwJFBUabCyyh6bmVQpsORuGbk/jys8KgpY+t913BIoKhZY+i4LAkVFA4swUaX1nn8CimBRBIsiWBQVXf8DiLiaHG0i+ToAAAAASUVORK5CYII=" alt="توقيع يوسف محمود سعد" width="150" height="69" decoding="async">
+      <small>yousifmahmoud021-lang.github.io</small>
+    </a>
+    <button class="share" id="share-app" type="button"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.4 10.8l7.2-4.2M8.4 13.2l7.2 4.2"/></svg><span>شارك التطبيق</span></button>
+  </div>
+</div>
+
+<div class="update-bar" id="update-bar">
+  <button class="go" id="update-go" type="button"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4.5V9h-4.5"/></svg><span>تحديث</span></button>
+  <button class="x" id="update-x" type="button" aria-label="إغلاق">✕</button>
+</div>
+<div class="toast" id="toast"></div>
+<noscript><p style="padding:24px">التطبيق يحتاج تشغيل الجافاسكربت في المتصفح.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
