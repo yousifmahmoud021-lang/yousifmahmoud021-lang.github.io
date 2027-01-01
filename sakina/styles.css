@@ -582,12 +582,16 @@ main{flex:1;padding:0 20px calc(var(--nav-h) + 26px);position:relative;z-index:1
 .ios-hint{margin:8px 0 0;font-size:10.5px;line-height:1.8;color:var(--dim);max-width:250px}
 
 /* ===== real mushaf pages ===== */
-.rbody{overflow:auto;background:#08070b}
+.rbody{overflow:auto;background:#08070b;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rbody.zmode{display:block;padding:0}
 .mpage{background:#000;padding:0;border-radius:10px;overflow:hidden;max-width:560px;width:100%;
-  border:1px solid rgba(216,193,122,.10)}
-.mpage.zoom{max-width:none;border-radius:0;border:0;box-shadow:none}
+  border:1px solid rgba(216,193,122,.22);
+  box-shadow:0 0 0 1px rgba(0,0,0,.55), 0 10px 26px rgba(0,0,0,.55), inset 0 0 0 1px rgba(216,193,122,.05)}
+.mpage.zoom{max-width:none;width:100%;border-radius:0;border:0;overflow:visible;
+  border-top:1px solid rgba(216,193,122,.18);border-bottom:1px solid rgba(216,193,122,.18);
+  box-shadow:0 0 18px rgba(216,193,122,.05)}
 .mbody{display:block;width:100%;min-width:0}
-.mimg{display:block;width:100%;height:auto;background:#000;filter:invert(1) brightness(.93) contrast(1.05)}
+.mimg{display:block;width:100%;height:auto;background:#000;filter:invert(.93) brightness(.99)}
 .mbody .empty{color:#cfc8b8;padding:26px 18px;text-align:center;font-size:13px;line-height:2}
 .mbody .empty .retry{margin-top:10px;padding:8px 16px;border-radius:12px;border:1px solid var(--line-soft);background:var(--surface);color:var(--gold2);font-size:13px}
 
@@ -631,3 +635,7 @@ main{flex:1;padding:0 20px calc(var(--nav-h) + 26px);position:relative;z-index:1
 .dlprog{margin-top:8px;padding:0 2px}
 .dlbar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
 .dlbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6a25,#d8b45f,#f2ddab);transition:width .3s}
+
+/* reader: no visible scrollbars while paging */
+.rbody::-webkit-scrollbar{width:0;height:0}
+.rbody{scrollbar-width:none}

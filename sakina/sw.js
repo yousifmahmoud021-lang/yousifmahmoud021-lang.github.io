@@ -1,5 +1,5 @@
 /* سكينة — service worker: cache the shell, then the Quran text */
-const C = 'sakina-v45';
+const C = 'sakina-v46';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './quran-map.json',

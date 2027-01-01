@@ -1331,7 +1331,7 @@ var DATA = {
     times: null,
     timesTomorrow: null,
     adhCat: (function (c) { return (c === 'morningEvening' || !c) ? 'morning' : c; })(LS.get('adhCat', 'morning')),
-    mzoom: LS.get('mzoom', 1),
+    mzoom: LS.get('mzoom', 1.13),
     haptics: LS.get('haptics', true),
     notifOn: LS.get('notifOn', false),
     tb: LS.get('tb', { i: 0, count: 0, target: 33, rounds: 0, total: 0 }),
@@ -1599,13 +1599,26 @@ var DATA = {
     }
     return out;
   }
-  var ZOOMS = [1, 1.25, 1.5, 1.75, 2];
+  var ZOOMS = [1, 1.13, 1.3, 1.5, 1.75, 2];
   function zoomNow() { return clamp(S.mzoom || 1, 1, 2); }
   function applyZoom() {
-    var z = zoomNow(), img = $('#mbody .mimg');
+    var z = zoomNow(), img = $('#mbody .mimg'), rb = $('#r-body');
     var v = $('#qzoom-val'); if (v) v.textContent = arNum(Math.round(z * 100)) + '٪';
     var pg = $('#mpage'); if (pg) pg.classList.toggle('zoom', z > 1.001);
-    if (img) img.style.width = (z * 100) + '%';
+    if (rb) rb.classList.toggle('zmode', z > 1.001);
+    if (!img) return;
+    img.style.width = (z * 100) + '%';
+    centerPage();
+  }
+
+  /* عند التكبير بتفضل الصفحة في النص: الزيادة اللي بره الشاشة بتتقسم على الجانبين */
+  function centerPage() {
+    var rb = $('#r-body'), img = $('#mbody .mimg');
+    if (!rb || !img) return;
+    var over = img.clientWidth - rb.clientWidth;
+    if (over <= 1) { rb.scrollLeft = 0; return; }
+    rb.scrollLeft = -over / 2;
+    if (Math.abs(rb.scrollLeft) < 1) rb.scrollLeft = over / 2;
   }
   function stepZoom(d) {
     var z = zoomNow(), i, best = 0;
@@ -1640,6 +1653,7 @@ var DATA = {
       body.appendChild(img);
       applyZoom();
       var rb = $('#r-body'); if (rb) rb.scrollTop = 0;
+      setTimeout(centerPage, 60);
       prefetchAround(p);
     };
     img.onerror = function () {
@@ -2192,10 +2206,9 @@ var DATA = {
       if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) goPage(dx < 0 ? 1 : -1);
     }, { passive: true });
     rb.addEventListener('click', function (e) {
-      if (zoomNow() > 1.001) return;
       if (e.target.closest('button')) return;
       var w = rb.clientWidth, x = e.clientX - rb.getBoundingClientRect().left;
-      if (x < w * 0.35) goPage(1); else if (x > w * 0.65) goPage(-1);
+      if (x < w * 0.18) goPage(1); else if (x > w * 0.82) goPage(-1);
     });
     document.addEventListener('keydown', function (e) {
       if (!$('#reader').classList.contains('on')) return;
